@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "patternbox"
+version = "0.1.0"
+description = "Tiny CLI notebook for reusable text/code patterns."
+authors = [
+    { name = "Alex Morrow" }
+]
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+patternbox = "patternbox.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
