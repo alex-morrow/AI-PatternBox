@@ -25,5 +25,7 @@ might grow in spare hours.
 - `patternbox list` – list patterns, optionally filtering by tag
 - `patternbox search` – fuzzy search in titles and bodies
 
-The implementation is intentionally kept small and straightforward.
+For now everything is deliberately minimal; the first goal is to get a
+rough but usable CLI working before adding convenience features.
 
+The implementation is intentionally kept small and straightforward.
