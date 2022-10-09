@@ -46,9 +46,7 @@ def _cmd_add(args: argparse.Namespace, store: PatternStore) -> int:
     if body is None:
         body = sys.stdin.read()
     pattern = Pattern(title=args.title, body=body, tags=args.tags or [])
-    patterns = store.load()
-    patterns.append(pattern)
-    store.save(patterns)
+    store.append(pattern)
     return 0
 
 
@@ -103,4 +101,3 @@ def main(argv: List[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

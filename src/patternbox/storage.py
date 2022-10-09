@@ -60,3 +60,7 @@ class PatternStore:
         with self._path.open("w", encoding="utf-8") as f:
             json.dump(data, f, indent=2, ensure_ascii=False)
 
+    def append(self, pattern: Pattern) -> None:
+        patterns = self.load()
+        patterns.append(pattern)
+        self.save(patterns)
