@@ -31,7 +31,13 @@ def build_parser() -> argparse.ArgumentParser:
         help="Pattern body. If omitted, read from stdin.",
     )
 
-    subparsers.add_parser("list", help="List all patterns.")
+    list_parser = subparsers.add_parser("list", help="List all patterns.")
+    list_parser.add_argument(
+        "-t",
+        "--tag",
+        dest="tag",
+        help="Only show patterns with this tag.",
+    )
 
     search_parser = subparsers.add_parser(
         "search", help="Search patterns by text."
@@ -52,7 +58,10 @@ def _cmd_add(args: argparse.Namespace, store: PatternStore) -> int:
 
 def _cmd_list(args: argparse.Namespace, store: PatternStore) -> int:
     patterns = store.load()
+    tag_filter = getattr(args, "tag", None)
     for p in patterns:
+        if tag_filter and tag_filter not in p.tags:
+            continue
         tags = f" [{', '.join(p.tags)}]" if p.tags else ""
         print(f"- {p.title}{tags}")
     return 0
