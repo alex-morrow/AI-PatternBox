@@ -28,4 +28,14 @@ might grow in spare hours.
 For now everything is deliberately minimal; the first goal is to get a
 rough but usable CLI working before adding convenience features.
 
+## Very short usage notes
+
+These are rough notes for now, mostly to remind future-me how I
+intended to use the tool:
+
+- `patternbox add "sql join" -t sql -t db` and then paste the body
+- `patternbox list` to see everything
+- `patternbox list -t shell` to narrow down to shell snippets
+- `patternbox search join` to look for a word in the title/body/tags
+
 The implementation is intentionally kept small and straightforward.
